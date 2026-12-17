@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+- [BUGFIX] `ecommerce:indexservice:bootstrap --create-or-update-index-structure` creates the OpenSearch index and its
+  alias on an empty cluster instead of failing with `index_not_found_exception`
+
 ## 1.1.1
 - [BUGFIX] The MySQL product list quotes the field name when it counts the values of a field
 - [CHORE] Check dependencies, code and commits for security issues
