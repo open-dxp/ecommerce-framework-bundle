@@ -121,16 +121,11 @@ abstract class AbstractOpenSearch extends ProductCentricBatchProcessingWorker
 
         $this->indexVersion = 0;
         $osClient = $this->getOpenSearchClient();
-        $result = $osClient->indices()->getAlias([
-            'name' => $this->indexName,
-            'client' => [
-                'ignore' => [404],
-            ],
-        ]);
-
-        if (empty($result)) {
+        if (!$osClient->indices()->existsAlias(['name' => $this->indexName])) {
             return $this->indexVersion;
         }
+
+        $result = $osClient->indices()->getAlias(['name' => $this->indexName]);
 
         $aliasIndexName = array_key_first($result);
         preg_match('/'.$this->indexName.'-(\d+)/', (string) $aliasIndexName, $matches);
@@ -584,9 +579,6 @@ abstract class AbstractOpenSearch extends ProductCentricBatchProcessingWorker
         $result = $osClient->indices()->exists(
             [
                 'index' => $this->getIndexNameVersion(),
-                'client' => [
-                    'ignore' => [404],
-                ],
             ]
         );
         if (!$result) {
@@ -678,9 +670,6 @@ abstract class AbstractOpenSearch extends ProductCentricBatchProcessingWorker
         $aliasExists = $osClient->indices()->existsAlias(
             [
                 'name' => $this->indexName,
-                'client' => [
-                    'ignore' => [404],
-                ],
             ]
         );
         if (!$aliasExists) {
@@ -763,9 +752,6 @@ abstract class AbstractOpenSearch extends ProductCentricBatchProcessingWorker
         $result = $osClient->indices()->exists(
             [
                 'index' => $indexName,
-                'client' => [
-                    'ignore' => [404],
-                ],
             ]
         );
         if ($result) {
@@ -788,9 +774,6 @@ abstract class AbstractOpenSearch extends ProductCentricBatchProcessingWorker
         $result = $osClient->indices()->exists(
             [
                 'index' => $indexName,
-                'client' => [
-                    'ignore' => [404],
-                ],
             ]
         );
         if ($result) {
@@ -819,9 +802,6 @@ abstract class AbstractOpenSearch extends ProductCentricBatchProcessingWorker
         $result = $osClient->indices()->exists(
             [
                 'index' => $indexName,
-                'client' => [
-                    'ignore' => [404],
-                ],
             ]
         );
         if ($result) {
